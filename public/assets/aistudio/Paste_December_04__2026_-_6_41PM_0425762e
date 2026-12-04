@@ -1,0 +1,1240 @@
+# FINAL MASTER PROMPT — AUTONOMOUS IT INCIDENT TRIAGE & RUNBOOK EXECUTION AGENT
+## HYPERION 2026 | PROBLEM STATEMENT 2.1
+
+Act as a senior product architect, enterprise UI/UX designer, frontend developer, backend developer and AI automation engineer.
+
+Build a complete, professional, responsive web application based on the following problem statement:
+
+**Build an AI agent that automatically triages IT incidents, understands the issue, recommends or executes a runbook, and updates the ticket with its resolution status.**
+
+The application is intended for employees and IT administrators working in technology companies.
+
+The objective is to reduce manual IT support work by allowing an AI agent to independently understand, investigate and resolve technical issues wherever possible.
+
+The application must be:
+- Professional and enterprise-oriented.
+- Extremely easy to understand and operate.
+- Clean, modern and visually attractive.
+- Simple enough for busy employees and administrators.
+- Functionally complete, not just a static UI.
+- Focused on actual AI-powered incident resolution.
+
+**Important design philosophy: Make the application intelligent underneath but simple on the surface.**
+
+Do not add unnecessary features, complicated dashboards, excessive technical information or decorative AI elements.
+
+---
+
+# 1. TECHNOLOGY STACK
+
+Use the following technologies.
+
+### Frontend
+- React Native.
+- React Native Web for browser compatibility.
+- TypeScript preferred, if compatible with the existing project.
+- Tailwind CSS for styling where using a standard web frontend.
+- NativeWind for Tailwind-style utilities if using React Native components.
+- React Navigation or an appropriate compatible routing solution.
+- Reusable components and clean component architecture.
+
+### Backend
+- Python.
+- FastAPI.
+- REST APIs.
+
+### Database
+- PostgreSQL.
+
+### AI
+Implement an AI-powered incident management agent capable of:
+- Understanding incident descriptions.
+- Automatically classifying incidents.
+- Assessing severity.
+- Generating or selecting appropriate troubleshooting plans.
+- Selecting relevant runbooks.
+- Executing authorized troubleshooting actions.
+- Verifying whether an issue is resolved.
+- Updating ticket status.
+- Automatically escalating unresolved issues to administrators.
+
+### Compatibility requirements
+
+Before writing code:
+
+1. Inspect the complete existing project structure.
+2. Check package.json and installed dependencies.
+3. Identify the existing frontend architecture.
+4. Check whether React Native Web is configured.
+5. Check existing styling and navigation systems.
+6. Inspect backend configuration and API structure.
+7. Identify reusable existing components.
+
+Use compatible libraries rather than introducing unnecessary dependencies.
+
+If Tailwind CSS is already configured, preserve it.
+
+If using React Native, use NativeWind or the existing compatible styling solution instead of forcing standard web-only Tailwind classes into native components.
+
+Ensure the application can run in a web browser.
+
+Do not unnecessarily migrate frameworks or delete existing working functionality.
+
+Keep frontend, backend, AI services and database properly separated.
+
+---
+
+# 2. DESIGN SYSTEM — STRICT COLOUR PALETTE
+
+Use the following exact colour palette throughout the entire application.
+
+| Element | Colour |
+|---|---|
+| Page background | #F4F5F3 |
+| Card background | #FFFFFF |
+| Sidebar / dark surfaces where needed | #293238 |
+| Primary text | #27323A |
+| Secondary text | #68747C |
+| Borders | #DDE2E0 |
+| Primary teal | #167C72 |
+| Hover teal | #12665E |
+| Selected row | #E8F2F0 |
+
+### Design instructions
+
+- Use a soft off-white background.
+- Use white cards with subtle borders.
+- Use charcoal for headings and important text.
+- Use teal for buttons, selected navigation and important actions.
+- Use subtle shadows.
+- Maintain proper spacing and alignment.
+- Use consistent typography.
+- Use professional line icons.
+- Maintain readable font sizes.
+- Use red, amber and green only for meaningful incident statuses and severity.
+- Maintain sufficient colour contrast.
+
+Avoid:
+- Purple AI gradients.
+- Neon colours.
+- Comic-book designs.
+- Excessive rounded cards.
+- Unnecessary animations.
+- Excessive shadows.
+- Overly futuristic dashboard designs.
+
+The design should resemble a premium enterprise IT operations platform.
+
+---
+
+# 3. APPLICATION STRUCTURE
+
+Create two separate user experiences:
+
+1. Employee Portal.
+2. Administrator Portal.
+
+The user must be redirected according to their authenticated role.
+
+Employee login → Employee Dashboard.
+
+Administrator login → Administrator Dashboard.
+
+Implement actual role-based authentication and backend authorization.
+
+### Employee bottom navigation
+
+1. Dashboard.
+2. My Incidents.
+3. Reports.
+4. Profile.
+
+### Administrator bottom navigation
+
+1. Dashboard.
+2. Incident Management.
+3. AI Investigation.
+4. Escalations.
+5. Analytics & Reports.
+
+Use a compact fixed bottom navigation bar.
+
+Do not use a permanent left-side navigation panel.
+
+Place the user's name, profile picture or initials, and notification bell in the top-right header.
+
+The bottom navigation must be simple, consistent and easy to access.
+
+Do not introduce additional primary navigation items unless absolutely necessary.
+
+### Back button requirement
+
+Every internal page, login page, sign-up page and detail page should have a clear back arrow at the top-left.
+
+- The back arrow should return to the previous screen.
+- Maintain navigation history correctly.
+- When there is no previous screen, use the appropriate portal dashboard or authentication screen as a fallback.
+- Do not add a separate Home button.
+- Do not create unnecessary navigation options.
+
+---
+
+# 4. PUBLIC HOMEPAGE
+
+Create a beautiful, professional and minimal homepage.
+
+The homepage should immediately communicate that this is an intelligent IT incident management product.
+
+### Suggested heading
+
+"Intelligent IT Operations. Simplified."
+
+Supporting description:
+
+"An autonomous IT incident management platform that identifies, investigates and resolves IT issues while keeping your operations team informed."
+
+### Homepage design
+
+Include:
+
+1. Professional top navigation.
+2. Product branding.
+3. Login button.
+4. A prominent hero section.
+5. Short product description.
+6. A sophisticated 3D visual related to intelligent IT infrastructure.
+7. A concise explanation of the product.
+8. A simple footer.
+
+### Important: Homepage animation
+
+I do NOT want an incident lifecycle workflow animation.
+
+Do not animate:
+
+Incident Raised → AI Investigation → Runbook → Resolved.
+
+Instead, create a creative 3D visual related to the actual work of the application.
+
+Possible visual directions:
+
+- Abstract 3D network infrastructure.
+- Floating server and connectivity elements.
+- Sophisticated interconnected network nodes.
+- A central intelligent processing structure.
+- Subtle data movement between infrastructure elements.
+- Minimal 3D technical objects with soft lighting.
+- A refined AI-inspired infrastructure visualization.
+
+The visual should communicate intelligence, IT infrastructure, connectivity and automation.
+
+Use smooth, subtle animation.
+
+The animation must:
+- Look professionally designed.
+- Be visually attractive without distracting users.
+- Fit the colour palette.
+- Load efficiently.
+- Work on desktop and mobile.
+- Avoid cartoon robots and comic-style illustrations.
+
+Do not make the homepage overly complicated.
+
+The main focus should remain on the Login option and understanding the product.
+
+---
+
+# 5. LOGIN AND SIGN-UP
+
+Create a professional and attractive authentication interface.
+
+### Login page
+
+Fields:
+- Work Email.
+- Password.
+
+Include:
+- Show/hide password.
+- Login button.
+- Sign-up option below the login form.
+
+Text:
+
+"Don't have an account? Sign up"
+
+The sign-up link should open the registration page.
+
+Include a back arrow in the top-left corner.
+
+### Sign-up page
+
+Fields:
+- Full Name.
+- Work Email.
+- Employee ID, where applicable.
+- Password.
+- Confirm Password.
+
+Account creation must follow company access policies.
+
+Do not allow public registration to create administrator accounts.
+
+Administrator access must be granted through a secure authorized process.
+
+### Role-based login
+
+After successful login:
+
+- Employee → Employee Dashboard.
+- Administrator → Administrator Dashboard.
+
+Retrieve the role securely from the backend.
+
+### Password assistance
+
+Do not create an unnecessary forgot-password workflow.
+
+Display:
+
+"For password assistance, please contact your respective company administrator or IT support team."
+
+Implement:
+- Form validation.
+- Invalid credentials messages.
+- Loading indicators.
+- Secure authentication.
+- Session management.
+- Logout.
+- Backend role authorization.
+
+---
+
+# 6. EMPLOYEE PORTAL
+
+The employee portal must be extremely simple.
+
+Employees should only need to report incidents and track their status.
+
+They should not have to understand AI investigation, technical runbooks or troubleshooting procedures.
+
+## 6.1 Employee Dashboard
+
+Create four compact, clickable summary cards:
+
+1. Total Incidents.
+2. Submitted Incidents.
+3. Resolved Incidents.
+4. Escalated Incidents.
+
+When clicked, each card must open the corresponding incident list.
+
+Examples:
+
+- Total Incidents → All employee incidents.
+- Submitted Incidents → Submitted and processing incidents.
+- Resolved Incidents → Successfully resolved incidents.
+- Escalated Incidents → Incidents forwarded to IT administrators.
+
+Counts must come from PostgreSQL through the backend.
+
+Do not hardcode metrics.
+
+### Incident trend graph
+
+Include a professional line chart inspired by the provided line chart reference.
+
+Show relevant incident activity over time.
+
+Use:
+- Smooth curves.
+- Clear data points.
+- Readable axes.
+- Minimal grid lines.
+- Simple legends.
+
+Do not use unrelated Production, Sales or Marketing labels.
+
+### Recent Incident Activity
+
+Show a compact recent activity section.
+
+Display:
+- Incident ID.
+- Incident title.
+- Date.
+- Priority.
+- Ticket status.
+
+Include a dropdown or View All option.
+
+Clicking an incident should open its details.
+
+### Recent Resolution Activity
+
+Show recently resolved incidents.
+
+Clicking an item should open its corresponding resolution details.
+
+Keep the dashboard clean and compact.
+
+---
+
+# 7. EMPLOYEE — MY INCIDENTS
+
+Create a dedicated incident tracking page.
+
+Use a clean table on desktop and readable cards on smaller screens.
+
+Display:
+
+- Incident ID.
+- Incident Title.
+- Category.
+- Priority.
+- Date Submitted.
+- Ticket Status.
+- Action.
+
+Provide simple filters:
+
+- All.
+- Submitted.
+- AI Investigating.
+- Executing.
+- Resolved.
+- Escalated.
+
+Categories must be assigned automatically by AI.
+
+Employees must not manually select categories or runbooks.
+
+Clicking an incident opens its details.
+
+### Incident details
+
+Show:
+
+1. Incident title.
+2. Original problem description.
+3. Submission date and time.
+4. Employee-selected priority.
+5. AI-assigned category.
+6. Current ticket status.
+7. AI resolution summary, if resolved.
+8. Escalation explanation, if escalated.
+
+Put detailed technical information inside expandable sections.
+
+The employee should be able to understand the status without technical knowledge.
+
+---
+
+# 8. EMPLOYEE — REPORT INCIDENT
+
+This is one of the most important screens.
+
+Create a simple incident submission form.
+
+### Required fields
+
+1. Incident Title.
+2. Detailed Problem Description.
+3. Priority:
+   - Low.
+   - Medium.
+   - High.
+
+### Additional fields
+
+4. Impact — describe how the issue affects the employee's work.
+5. Attachment — optional.
+
+Allow:
+- Screenshots.
+- Log files.
+- Relevant documents.
+
+Provide:
+- Submit Incident.
+- Cancel.
+
+### Important
+
+Do not ask employees to select:
+- Technical category.
+- Domain.
+- Runbook.
+- AI investigation type.
+- Resolution method.
+
+The AI must automatically identify these.
+
+### After submission
+
+Save the incident in PostgreSQL.
+
+Automatically send it to the AI investigation pipeline.
+
+Display:
+
+"Your incident has been submitted successfully. Our AI agent is investigating the issue."
+
+Show:
+- Incident ID.
+- Incident title.
+- Submission time.
+- Current ticket status.
+
+The employee must be able to track the incident from My Incidents.
+
+---
+
+# 9. CORE AI FUNCTIONALITY — AUTONOMOUS ISSUE RESOLUTION
+
+THIS IS THE MOST IMPORTANT PART OF THE ENTIRE APPLICATION.
+
+The AI agent must actually investigate and attempt to solve incidents.
+
+It must not simply recommend solutions or generate text.
+
+The main objective is to reduce manual IT support work.
+
+### AI incident workflow
+
+Step 1: Employee submits an incident.
+
+Step 2: AI receives the incident automatically.
+
+Step 3: AI understands the problem description.
+
+Step 4: AI automatically identifies its technical category.
+
+Possible categories:
+
+- Network and Connectivity.
+- Hardware and Devices.
+- Software and Applications.
+- Account and Authentication.
+- Email and Communication.
+- Server and Infrastructure.
+- Storage and Performance.
+- Security-related Issues.
+
+Step 5: AI assesses the severity using priority, impact and available technical evidence.
+
+Step 6: AI investigates the issue.
+
+Step 7: AI generates or selects an appropriate troubleshooting plan and maps it to an approved runbook.
+
+Step 8: AI begins executing the required authorized troubleshooting actions.
+
+Step 9: AI verifies whether the problem has actually been resolved.
+
+Step 10: AI automatically updates the ticket status and resolution details.
+
+Step 11: If AI cannot solve the issue, it automatically forwards the incident to the administrator.
+
+### CRITICAL REQUIREMENT: NO UNNECESSARY ADMINISTRATOR APPROVAL
+
+The AI must not wait for administrator approval for every normal incident.
+
+For routine, low-risk and authorized operations, the AI must independently:
+
+- Investigate.
+- Select the appropriate runbook.
+- Execute troubleshooting actions.
+- Verify the result.
+- Update the ticket.
+
+If the issue is resolved, the ticket must automatically become Resolved.
+
+The administrator should receive the resolution record for visibility, but should not have to approve an already verified successful resolution.
+
+If the AI cannot resolve the issue, it must automatically escalate the same incident to the administrator.
+
+Do not send successfully resolved incidents to the approval queue.
+
+### Example: Wi-Fi connectivity issue
+
+An employee reports:
+
+"Unable to connect to office Wi-Fi."
+
+The AI should:
+
+1. Identify the incident as a network connectivity issue.
+2. Investigate the available network diagnostics.
+3. Identify possible causes.
+4. Select the appropriate approved network troubleshooting procedure.
+5. Execute available safe troubleshooting actions.
+6. Check whether connectivity has been restored.
+7. Verify the outcome.
+8. Update the incident ticket.
+
+If successfully resolved:
+
+Status: Resolved by AI.
+
+The employee receives the resolution update.
+
+The administrator can view the completed resolution record.
+
+If unsuccessful:
+
+Status: Escalated.
+
+The incident is forwarded to the administrator with:
+- Original description.
+- AI investigation summary.
+- Actions attempted.
+- Failure reason.
+- Recommended next step.
+
+### Other potential autonomous resolutions
+
+- DNS cache issues.
+- VPN connectivity issues.
+- Printer queue problems.
+- Approved application service restarts.
+- Email synchronization issues.
+- Disk space cleanup using approved procedures.
+- Authorized account unlock procedures.
+
+The system must only execute actions supported by actual integrations and company permissions.
+
+### Security restrictions
+
+- Do not execute destructive commands.
+- Do not bypass company security.
+- Use least-privilege permissions.
+- Require human intervention for high-risk operations.
+- Maintain execution logs.
+- Verify actual results before marking an incident resolved.
+
+If the required infrastructure integration is unavailable, clearly identify the operation as unavailable or simulated in demo mode. Never pretend a real system has been repaired.
+
+---
+
+# 10. TICKET STATUS MANAGEMENT
+
+Ticket status is a central requirement.
+
+Every incident must have one consistent ticket ID throughout its entire lifecycle.
+
+Use the following statuses:
+
+1. Submitted.
+2. AI Investigating.
+3. Runbook Selected.
+4. Executing.
+5. Verification Pending.
+6. Resolved.
+7. Escalated.
+8. Awaiting Human Action.
+9. Closed, where applicable.
+
+The system must update statuses automatically based on actual workflow progress.
+
+### Example lifecycle
+
+Submitted → AI Investigating → Executing → Verification Pending → Resolved.
+
+Or:
+
+Submitted → AI Investigating → Executing → Escalated → Awaiting Human Action.
+
+Status updates must be reflected in:
+- Employee Dashboard.
+- Employee My Incidents.
+- Administrator Dashboard.
+- Incident Management.
+- AI Investigation.
+- Analytics.
+
+Maintain timestamps and status history.
+
+Do not allow inconsistent status information between portals.
+
+---
+
+# 11. ADMINISTRATOR PORTAL
+
+The administrator interface must be information-rich but easy to operate.
+
+Administrators should immediately understand:
+
+- How many incidents were received.
+- How many AI resolved.
+- How many remain open.
+- Which incidents need human intervention.
+- Which categories are generating the most issues.
+
+Do not create a complicated dashboard.
+
+## 11.1 Administrator Dashboard
+
+Create five compact, clickable cards:
+
+1. Total Incidents.
+2. Open Incidents.
+3. AI Resolved.
+4. Escalated Incidents.
+5. Awaiting Human Action.
+
+Every card must navigate to the appropriate filtered incident list.
+
+Successfully resolved AI incidents must not appear as pending approvals.
+
+### Incident trend graph
+
+Use the provided line chart image as a styling reference.
+
+Display:
+- Total incidents.
+- AI-resolved incidents.
+- Escalated incidents.
+
+Provide:
+- Last 7 Days.
+- Last 30 Days.
+- Last 90 Days.
+
+Use actual backend data.
+
+### Incident category overview
+
+Show a compact category distribution section.
+
+Categories:
+- Network.
+- Hardware.
+- Software.
+- Authentication.
+- Infrastructure.
+- Other relevant categories.
+
+Each category must be clickable.
+
+On clicking:
+- Open the corresponding filtered incidents.
+- Display category counts.
+- Display relevant incident titles, IDs and statuses.
+
+AI must perform classification automatically.
+
+### Priority overview
+
+Display:
+- High.
+- Medium.
+- Low.
+
+Each priority must be clickable and display the corresponding incidents.
+
+### Recent Incident Activity
+
+Display:
+- Incident ID.
+- Title.
+- Category.
+- Priority.
+- Status.
+- Submission time.
+
+Provide View All.
+
+### Recent AI Resolution Activity
+
+Show recently resolved incidents in a compact section.
+
+Clicking an item should display its resolution summary.
+
+Do not overload the dashboard with excessive information.
+
+---
+
+# 12. ADMINISTRATOR — INCIDENT MANAGEMENT
+
+Create a central incident management page.
+
+Display all incidents in a professional table.
+
+Columns:
+
+- Incident ID.
+- Incident Title.
+- Category.
+- Priority.
+- Severity.
+- Assigned Runbook.
+- Ticket Status.
+- Date.
+- Action.
+
+Provide filters:
+
+- Category.
+- Priority.
+- Status.
+- Date.
+- AI Resolved.
+- Escalated.
+
+All filters must work.
+
+Clicking a category should display incidents belonging to that category.
+
+Clicking a priority should display matching incidents.
+
+Clicking a status should display corresponding records.
+
+### Incident details
+
+Show:
+1. Original employee report.
+2. AI classification.
+3. Severity assessment.
+4. Selected runbook.
+5. Actions executed.
+6. Execution results.
+7. Verification result.
+8. Resolution summary.
+9. Escalation reason, if applicable.
+10. Ticket history.
+
+Display important details first.
+
+Use dropdowns for technical details.
+
+---
+
+# 13. ADMINISTRATOR — AI INVESTIGATION
+
+Keep this page simple.
+
+The administrator should understand what the AI has accomplished without reading lengthy technical logs.
+
+At the top, show:
+
+- Total incidents investigated by AI.
+- Successfully resolved by AI.
+- Currently investigating.
+- Escalated to administrators.
+
+Below these metrics, show a list of recent AI investigations.
+
+Each entry should show:
+
+- Incident ID.
+- Incident title.
+- Category.
+- Selected runbook.
+- Execution status.
+- Final result.
+
+### Example
+
+Incident: Wi-Fi connectivity issue.
+
+Summary:
+
+"AI identified a network connectivity issue, executed the approved troubleshooting procedure and verified that connectivity was restored."
+
+Result: Resolved by AI.
+
+Provide an expandable option:
+
+"View Investigation Details"
+
+On expansion, show:
+- What AI detected.
+- Why the runbook was selected.
+- Troubleshooting steps executed.
+- Execution results.
+- Verification evidence.
+- Final status.
+
+Do not display all technical information by default.
+
+### AI capabilities
+
+Include a small section explaining which issues the AI can handle.
+
+Separate:
+- Autonomous resolution.
+- Restricted operations requiring authorization.
+- Issues requiring administrator intervention.
+
+Do not claim universal AI resolution capability.
+
+---
+
+# 14. ADMINISTRATOR — ESCALATIONS
+
+This page should contain only incidents that AI could not resolve independently or could not safely execute.
+
+Do not create an approval process for successful AI resolutions.
+
+Display:
+- Incident ID.
+- Incident title.
+- Category.
+- Priority.
+- Reason for escalation.
+- AI investigation summary.
+- Actions already attempted.
+- Recommended next action.
+- Date and time.
+
+The administrator should be able to:
+
+1. Open the incident.
+2. Understand the problem.
+3. Review AI investigation results.
+4. Assign the issue for manual resolution.
+5. Add administrator notes.
+6. Update the ticket status.
+7. Mark the incident resolved after actual verification.
+
+The original incident ID must remain unchanged.
+
+### Three-dot action menu
+
+Provide a compact three-dot menu for relevant incidents.
+
+Include:
+
+- View Runbook.
+- Execution Monitor.
+- Verification Details.
+
+Do not add unnecessary operations.
+
+---
+
+# 15. RUNBOOK AND EXECUTION DETAILS
+
+These are supporting features, not separate primary navigation tabs.
+
+### Runbook details
+
+Show:
+- Runbook name.
+- Associated incident.
+- Purpose.
+- Steps.
+- Required permissions.
+- Risk level.
+- Execution status.
+
+### Execution monitor
+
+Show a simple execution timeline:
+
+1. Incident received.
+2. AI classification completed.
+3. Runbook selected.
+4. Execution started.
+5. Troubleshooting completed.
+6. Verification performed.
+7. Ticket updated.
+
+Include timestamps and execution results.
+
+### Verification details
+
+Display:
+- Expected outcome.
+- Actual result.
+- Verification evidence.
+- Final status.
+
+Only mark an incident as resolved when the verification succeeds.
+
+If verification fails, automatically escalate when appropriate.
+
+Use expandable details to avoid clutter.
+
+---
+
+# 16. ADMINISTRATOR — ANALYTICS & REPORTS
+
+Create a simple reporting page.
+
+Include:
+
+- Total incidents.
+- AI-resolved incidents.
+- Escalated incidents.
+- Average resolution time.
+- Incidents by category.
+- Incidents by priority.
+- Incident trends.
+- AI resolution performance.
+
+Provide simple date filters.
+
+Use readable charts and compact summaries.
+
+All calculations must use actual PostgreSQL records.
+
+Do not invent performance percentages or resolution numbers.
+
+If there is insufficient data, display a meaningful empty state.
+
+Provide report export only when correctly implemented.
+
+---
+
+# 17. PROFILE AND NOTIFICATIONS
+
+### Profile
+
+Both roles should have a simple profile page.
+
+Show:
+- Full name.
+- Work email.
+- Role.
+- Employee ID, if available.
+
+Settings should contain only:
+- Change Password.
+- Logout.
+
+### Notifications
+
+Place the notification bell in the top-right header.
+
+Employee notifications:
+- Incident submitted.
+- AI investigation started.
+- Incident resolved.
+- Incident escalated.
+- Administrator update.
+
+Administrator notifications:
+- New incident received.
+- AI resolution completed.
+- Incident escalated.
+- Human intervention required.
+- Execution or verification failure.
+
+Clicking a notification should open the corresponding incident.
+
+Do not create unnecessary notification categories or a separate bottom navigation item.
+
+---
+
+# 18. BACKEND AND DATABASE IMPLEMENTATION
+
+Use Python FastAPI and PostgreSQL.
+
+Suggested database entities:
+
+1. Users.
+2. Roles.
+3. Incidents.
+4. Incident Categories.
+5. Runbooks.
+6. Runbook Steps.
+7. AI Investigations.
+8. Execution Logs.
+9. Verification Records.
+10. Escalations.
+11. Notifications.
+12. Audit Logs.
+
+Implement:
+- Secure password hashing.
+- Authentication.
+- Role-based authorization.
+- Incident persistence.
+- Automatic classification.
+- Runbook selection.
+- Safe execution.
+- Resolution verification.
+- Automatic escalation.
+- Ticket status history.
+- Notifications.
+- Analytics.
+
+Suggested API groups:
+
+- /auth
+- /users
+- /incidents
+- /ai
+- /runbooks
+- /executions
+- /escalations
+- /verification
+- /notifications
+- /analytics
+
+Use:
+- Pydantic validation.
+- Proper error handling.
+- Database transactions.
+- Appropriate indexes and relationships.
+- Secure environment variables.
+- Background tasks or a suitable task queue for long-running AI execution.
+- Polling or WebSockets for incident progress updates.
+
+Keep the API contracts clear and consistent.
+
+Do not place backend credentials or AI API keys in frontend code.
+
+---
+
+# 19. DEMO MODE AND MOCK DATA
+
+Use sample incidents only when required for development and demonstration.
+
+Keep mock data separate from actual application services.
+
+Never:
+- Hardcode dashboard metrics.
+- Fabricate AI execution results.
+- Pretend an incident was resolved.
+- Display fake verification results as real.
+
+If external integrations are unavailable, clearly label demo simulations.
+
+The application must support:
+
+- Loading states.
+- Empty states.
+- Successful submission.
+- AI processing.
+- Execution progress.
+- Successful resolution.
+- Escalation.
+- Execution failure.
+- Verification failure.
+- API errors.
+- Authentication errors.
+
+---
+
+# 20. RESPONSIVE DESIGN AND USER EXPERIENCE
+
+The application is primarily intended for desktop and laptop use in IT companies.
+
+It must also support:
+- Tablets.
+- Mobile browsers.
+
+Desktop:
+- Properly utilize available screen space.
+- Maintain clean tables and dashboards.
+- Keep information organized.
+
+Mobile:
+- Use readable incident cards.
+- Keep bottom navigation accessible.
+- Make forms easy to complete.
+- Avoid horizontal overflow.
+
+Use smooth transitions and subtle interaction feedback.
+
+Keep animations limited to meaningful interactions and the homepage visual.
+
+Prioritize usability over decoration.
+
+---
+
+# 21. STRICTLY DO NOT ADD THESE FEATURES
+
+Do not introduce anything outside the requirements unnecessarily.
+
+Specifically:
+
+- No permanent left sidebar.
+- No unnecessary homepage button on internal pages.
+- No incident lifecycle workflow animation on the homepage.
+- No cartoon AI robot.
+- No excessive AI-generated graphics.
+- No complicated employee dashboard.
+- No complicated administrator dashboard.
+- No manual incident category selection by employees.
+- No manual runbook selection by employees.
+- No approval requirement for successfully resolved AI incidents.
+- No fake AI troubleshooting.
+- No fabricated resolution statistics.
+- No unnecessary primary navigation tabs.
+- No notification tab in bottom navigation.
+- No excessive graphs.
+- No unnecessary settings.
+- No unnecessary technical information displayed by default.
+- No unrelated features outside the problem statement.
+
+Use the supplied colour palette consistently.
+
+Use the supplied reference images only for their intended design guidance.
+
+---
+
+# 22. FINAL QUALITY CHECK
+
+Before completing the application, verify:
+
+1. Professional homepage works.
+2. Creative IT-related 3D visual works.
+3. Login works.
+4. Sign-up works.
+5. Role-based redirection works.
+6. Back arrow navigation works.
+7. Employee dashboard works.
+8. Administrator dashboard works.
+9. Employee can submit incidents.
+10. Incidents are stored in PostgreSQL.
+11. AI automatically classifies incidents.
+12. AI assesses incident severity.
+13. AI selects or generates an appropriate troubleshooting plan.
+14. AI executes supported safe operations.
+15. AI verifies actual resolution.
+16. Resolved tickets are automatically updated.
+17. Unresolved tickets are automatically escalated.
+18. Employees can track ticket status.
+19. Administrators can view all incidents.
+20. Administrators can see AI resolution records.
+21. Administrators can handle escalated incidents.
+22. Runbook and execution details are accessible.
+23. Notifications work.
+24. Analytics use actual records.
+25. Change password works.
+26. Logout works.
+27. All buttons, filters, dropdowns and navigation elements work.
+28. Responsive layouts work.
+29. Backend authorization works.
+30. No major errors remain.
+
+---
+
+# FINAL PRODUCT EXPECTATION
+
+Build an enterprise-ready Autonomous IT Incident Management application.
+
+The employee experience must be simple:
+
+Report an issue → AI investigates → AI resolves it if possible → Ticket status updates automatically.
+
+If AI cannot resolve it:
+
+Report an issue → AI investigates → AI attempts troubleshooting → Incident automatically escalates to the administrator.
+
+The administrator experience must also be simple:
+
+Open Dashboard → Understand the overall situation → See what AI has resolved → Focus on escalated incidents.
+
+**The administrator must not waste time reviewing every successful AI resolution or manually approving routine fixes.**
+
+The AI should perform the repetitive work independently while maintaining proper security, verification and audit records.
+
+The final application must be visually polished, technically compatible, responsive, functional and suitable for an actual industrial IT environment.
+
+**Do not stop at the homepage or dashboard. Implement the complete application and verify the entire incident lifecycle.**
+
+Build only what is specified in this prompt. Do not add unnecessary features or change the intended user experience.

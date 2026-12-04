@@ -1,0 +1,6 @@
+{
+  "name": "ResolveCore",
+  "description": "An autonomous IT incident management platform that identifies, investigates, and resolves IT issues while keeping operations teams informed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
